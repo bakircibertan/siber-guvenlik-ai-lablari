@@ -29,6 +29,6 @@ def test_komut_enjeksiyonu_reddedilir():
 def test_yol_gecisi():
     z = zafiyetli_uygulama.uygulama_olustur().test_client()
     g = guvenli_uygulama.uygulama_olustur().test_client()
-    assert "root:" in z.get("/indir", query_string={"dosya": "../../../../../../etc/passwd"}).text
-    assert g.get("/indir", query_string={"dosya": "../../../../../../etc/passwd"}).status_code == 404
+    assert "root:" in z.get("/indir", query_string={"dosya": "../" * 20 + "etc/passwd"}).text
+    assert g.get("/indir", query_string={"dosya": "../" * 20 + "etc/passwd"}).status_code == 404
     assert "herkese açık" in g.get("/indir", query_string={"dosya": "belge.txt"}).text
