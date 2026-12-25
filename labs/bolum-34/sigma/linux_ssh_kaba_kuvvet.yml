@@ -1,0 +1,35 @@
+title: Linux SSH Başarısız Parola Denemesi
+name: linux_ssh_basarisiz_giris
+id: 3e2c1a90-6f1d-4b8e-9a51-2a7c9d1f0b34
+status: experimental
+description: Tek bir başarısız SSH parola denemesi; eşik aşağıdaki korelasyon kuralında uygulanır (Bölüm 28, 34).
+author: Kitap okuyucusu
+date: 2026-11-20
+tags:
+  - attack.credential-access
+  - attack.t1110
+logsource:
+  product: linux
+  service: sshd
+detection:
+  anahtar_kelimeler:
+    - 'Failed password for'
+    - 'Invalid user'
+  condition: anahtar_kelimeler
+falsepositives:
+  - Parolasını unutan kullanıcılar
+level: low
+---
+title: Aynı Kaynaktan 10 Dakikada 10+ Başarısız SSH Denemesi
+id: 8b7f6c2e-1d3a-4c5b-9e8f-0a1b2c3d4e5f
+status: experimental
+correlation:
+  type: event_count
+  rules:
+    - linux_ssh_basarisiz_giris
+  group-by:
+    - src_ip
+  timespan: 10m
+  condition:
+    gte: 10
+level: medium

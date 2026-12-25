@@ -1,0 +1,45 @@
+# 1) Ad alanında varsayılan olarak tüm giriş ve çıkış trafiğini reddet
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: varsayilan-ret
+  namespace: uygulama
+spec:
+  podSelector: {}
+  policyTypes: ["Ingress", "Egress"]
+---
+# 2) Yalnızca "web" pod'larının "veritabani" pod'larına 5432 portundan erişmesine izin ver
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: web-veritabani
+  namespace: uygulama
+spec:
+  podSelector:
+    matchLabels: { rol: veritabani }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { rol: web }
+      ports:
+        - protocol: TCP
+          port: 5432
+---
+# 3) Varsayılan ret sonrası DNS çıkışına izin (unutulursa pod'lar ad çözemez)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dns-cikisi
+  namespace: uygulama
+spec:
+  podSelector: {}
+  policyTypes: ["Egress"]
+  egress:
+    - to:
+        - namespaceSelector: {}
+          podSelector:
+            matchLabels: { k8s-app: kube-dns }
+      ports:
+        - { protocol: UDP, port: 53 }
+        - { protocol: TCP, port: 53 }

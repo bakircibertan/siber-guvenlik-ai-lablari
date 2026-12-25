@@ -1,0 +1,25 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-11-20T00:00:00Z",
+    "component": {"type": "application", "name": "soc-asistani", "version": "0.1.0",
+                  "description": "Bölüm 45-46 log asistanı + yetki kontrollü RAG + MCP sunucusu (laboratuvar)"}
+  },
+  "components": [
+    {"type": "machine-learning-model", "name": "qwen3:8b", "version": "ollama",
+     "description": "Yerel üretici model (OLLAMA_MODEL ile değiştirilebilir)",
+     "externalReferences": [{"type": "distribution", "url": "https://ollama.com/library/qwen3"}],
+     "modelCard": {"considerations": {"useCases": ["Log özetleme", "ATT&CK eşleme"],
+                                      "technicalLimitations": ["Halüsinasyon", "Prompt injection'a açık"]}}},
+    {"type": "machine-learning-model", "name": "paraphrase-multilingual-MiniLM-L12-v2",
+     "group": "sentence-transformers", "description": "Gömme modeli (Bölüm 44)"},
+    {"type": "library", "name": "scikit-learn", "purl": "pkg:pypi/scikit-learn"},
+    {"type": "library", "name": "mcp", "purl": "pkg:pypi/mcp"},
+    {"type": "application", "name": "ip-araclari", "version": "0.1.0",
+     "description": "Salt okunur MCP sunucusu (stdio), labs/bolum-46/ip_araclari.py"},
+    {"type": "data", "name": "kurum-politikalari", "description": "RAG belge deposu; erişim etiketleri: herkes, soc, ik",
+     "data": [{"type": "dataset", "classification": "iç kullanım"}]}
+  ]
+}

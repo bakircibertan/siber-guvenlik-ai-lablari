@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["labs/bolum-29/zafiyetli_uygulama.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "B", "S"]
+ignore = [
+  "E701", "E702", "E731", "B905",  # kitaptaki kısa eğitim kodu stili
+  "E501", "S101", "S311", "S603", "S607", "S608", "S104", "S110", "S301", "S403", "S105", "S106", "S310", "S324", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "labs"]
+python_files = ["test_*.py"]

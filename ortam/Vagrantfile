@@ -1,0 +1,52 @@
+# -*- mode: ruby -*-
+# Kitap laboratuvar ortamı: atolye (masaüstü) + sunucu, host-only ağ 192.168.56.0/24
+# Kullanım: vagrant up  ·  vagrant ssh atolye  ·  vagrant snapshot save temiz
+# Not: Bölüm 2'de makineleri elle kurmayı öğrenin; bu dosya sonraki kurulumları hızlandırır.
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.box_check_update = false
+
+  config.vm.define "atolye", primary: true do |m|
+    m.vm.hostname = "atolye"
+    m.vm.network "private_network", ip: "192.168.56.100"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "atolye"
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+    m.vm.provision "shell", inline: <<-SHELL
+      set -e
+      apt-get update -q
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -q git curl jq tcpdump nmap tshark \
+        python3-venv python3-pip shellcheck dnsutils net-tools
+    SHELL
+  end
+
+  config.vm.define "sunucu" do |m|
+    m.vm.hostname = "sunucu"
+    m.vm.network "private_network", ip: "192.168.56.101"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "sunucu"
+      vb.memory = 2048
+      vb.cpus = 1
+    end
+    m.vm.provision "shell", inline: <<-SHELL
+      set -e
+      apt-get update -q
+      DEBIAN_FRONTEND=noninteractive apt-get install -y -q openssh-server nginx auditd fail2ban
+    SHELL
+  end
+
+  # Bölüm 16 ve 24 için isteğe bağlı: iki ağ arasında yönlendirici/güvenlik duvarı
+  config.vm.define "gecit", autostart: false do |m|
+    m.vm.hostname = "gecit"
+    m.vm.network "private_network", ip: "192.168.56.2"   # 192.168.56.1 VirtualBox ana makinesine aittir
+    m.vm.network "private_network", ip: "192.168.57.1"
+    m.vm.provider "virtualbox" do |vb|
+      vb.name = "gecit"
+      vb.memory = 1024
+      vb.cpus = 1
+    end
+  end
+end

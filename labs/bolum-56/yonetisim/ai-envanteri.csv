@@ -1,0 +1,2 @@
+sistem_adi,amac,sahip,model_ve_saglayici,model_surumu,veri_kaynaklari,kisisel_veri,araclar_ve_yetkiler,kullanicilar,dis_icerik_isliyor_mu,ab_ai_yasasi_risk_sinifi,kvkk_dayanagi,son_red_team_tarihi,risk_kaydi_kimlikleri
+Müşteri destek asistanı,Sipariş ve iade sorularını yanıtlamak,Müşteri Deneyimi,Ticari LLM API,claude-sonnet-5-5,SSS + sipariş veritabanı (salt okunur),Evet (ad; sipariş),siparis_sorgula (salt okunur),Müşteriler,Evet (müşteri mesajları),Sınırlı risk (şeffaflık yükümlülüğü),Sözleşmenin ifası,2026-11-01,R-01;R-03

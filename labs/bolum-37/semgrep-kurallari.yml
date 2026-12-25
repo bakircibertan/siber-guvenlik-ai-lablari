@@ -1,0 +1,25 @@
+rules:
+  - id: guvensiz-pickle
+    languages: [python]
+    severity: ERROR
+    message: "pickle.load(s) güvenilmeyen veriyle uzaktan kod çalıştırmaya yol açar (Bölüm 30, 53)."
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+  - id: kabuk-ile-subprocess
+    languages: [python]
+    severity: ERROR
+    message: "shell=True komut enjeksiyonuna açıktır; argüman listesi kullanın (Bölüm 29, 39)."
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: tls-dogrulamasi-kapali
+    languages: [python]
+    severity: ERROR
+    message: "verify=False ortadaki saldırgan saldırılarına kapı açar (Bölüm 21, 39)."
+    pattern: requests.$M(..., verify=False, ...)
+  - id: torch-load-guvensiz
+    languages: [python]
+    severity: WARNING
+    message: "torch.load için weights_only=True kullanın veya safetensors'a geçin (Bölüm 53)."
+    patterns:
+      - pattern: torch.load(...)
+      - pattern-not: torch.load(..., weights_only=True, ...)

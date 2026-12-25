@@ -1,0 +1,12 @@
+# Bölüm 29-31: Kasıtlı olarak zafiyetli web uygulamaları.
+# UYARI: Portlar yalnızca 127.0.0.1'e bağlıdır. Bu uygulamaları ASLA internete açmayın.
+# Kullanım: docker compose -f ortam/docker-compose.web.yml up -d   ·   ... down
+services:
+  dvwa:
+    image: vulnerables/web-dvwa
+    ports: ["127.0.0.1:8081:80"]
+    restart: "no"
+  juice-shop:
+    image: bkimminich/juice-shop
+    ports: ["127.0.0.1:3000:3000"]
+    restart: "no"

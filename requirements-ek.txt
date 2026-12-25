@@ -1,0 +1,16 @@
+# İsteğe bağlı: bazı laboratuvarların ileri adımları için
+matplotlib
+argon2-cffi
+pyotp
+pyjwt
+pefile
+yara-python
+mcp
+anthropic
+sentence-transformers
+torch
+safetensors
+modelscan
+bandit
+semgrep
+pip-audit

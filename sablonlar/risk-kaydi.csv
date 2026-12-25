@@ -1,0 +1,3 @@
+kimlik,varlik,tehdit,zafiyet,olasilik_1_5,etki_1_5,risk_puani,mevcut_kontroller,karar,yeni_kontroller,sorumlu,hedef_tarih,owasp_atlas,durum
+R-01,Müşteri destek asistanı,Dolaylı prompt injection ile veri sızdırma,Asistan güvenilmeyen e-posta içeriği okuyor ve e-posta gönderebiliyor,4,4,16,Sistem isteminde uyarı,Azalt,Dış alıcıya gönderim politika katmanında engellenir; çıktı temizleyici,Platform ekibi,2027-01-31,LLM01 / AML.T0051,Açık
+R-02,Laboratuvar SSH sunucusu,Kaba kuvvet ile ilk erişim,Parola ile giriş açık,3,4,12,fail2ban,Azalt,PasswordAuthentication no; yalnızca anahtar,Ben,2026-12-15,T1110,Açık
